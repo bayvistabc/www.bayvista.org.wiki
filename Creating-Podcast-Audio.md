@@ -54,8 +54,60 @@ _(If you are starting with a `.wav` file instead of a CD, you can skip to [editi
     - Track Title: _the name of the sermon_
     - Album Title: Bay Vista Baptist Church
     - Track Number: _delete what's there_
+- [ ] Close Audacity. (There is no reason to save the project, and this will fill up a hard drive quickly.)
+
+## Tag the MP3 File
+
+- [ ] Open File Explorer and navigate to the folder where the `.mp3` file was saved.
+- [ ] Right-click on the file and select "Mp3tag".
+- [ ] Click on the file name in the right-hand window.
+- [ ] Ensure all the following fields are filled out: _(the ones that are checked below should have come across from the prior step)_
+    - [x] Title: _the name of the sermon_
+    - [x] Artist: Danny Nance _(or the name of a guest speaker)_
+    - [x] Album: Bay Vista Baptist Church
+    - [ ] Year: _the current year (ex. 2019)_
+    - [ ] Genre: Speech
+    - [ ] Comment: Recorded on _date (ex. May 12th, 2019)_ at the Sunday morning service of Bay Vista Baptist Church in Biloxi, MS - find us at https://www.bayvista.org
+        - If you processed a previous sermon, you can get the text by opening that file the same way and copying it. When updating dates this way, pay special attention to the ordinal suffix, or you could end up with April 1th, June 9nd, or August 28st.
+    - [ ] Album Artist: _make same as "Artist" above_
+- [ ] Right-click in the blank square area under the "Discnumber" field, and select "Add Cover...".
+- [ ] Navigate to the `/utils` directory of the repository _**(TODO: add this)**_ and select the file `bvbc-logo-square.png`.
+- [ ] Click the save icon in the upper left-hand corner of the toolbar, and click "OK" to acknowledge that it did what you told it to do.
+
+## Upload the Tagged MP3 File
+
+- [ ] Open a PowerShell window.
+- [ ] If it is not there, copy the `uploadSermon.ps1` script from the `/utils` directory _**(TODO: add this)**_ to the directory where your completed `.mp3` file is.
+    - [ ] Execute the command `.\Unblock-File -Path .\uploadSermon.ps1`.
+- [ ] Execute the command `.\uploadSermon.ps1 YYYYMMDD-bayvista-audio.mp3` to upload the file to Azure.
+    - The main pitfall here is that Azure must have proper authorization credentials stored for this to work. This should be done as part of preparing your machine for this task, but if it was not done, or the credentials expired, those will need to be renewed before the file can be uploaded.
+
+## Conclusion
+
+The podcast episode for the sermon is now in the spot from where it will be served in the feed. Nice job!
+
+## Notes
 
 ### Creating the Sermon Processing Chain
 
-TODO
+The sermon processing chain has 4 steps.
+- Normalizes the Audio - This ensures that the remaining steps start from a known state.
+- Compresses the Audio - This makes quieter sections louder, and louder sections quieter; with speech, this helps even out changes in tone.
+- Bass Boost - This increases the lower frequencies, and gives voices more depth. For people listening with high-quality headphones or good speakers, this really helps.
+- Treble Boost - This increases the higher frequencies, and gives voices more clarity. Consonant sounds are nearly all in the higher frequencies.
 
+To create the chain:
+- [ ] On the Audacity menu, click "File" then "Chains >" then "Edit Chains...".
+- [ ] From the buttons below the left column, click "Add", then enter the name "Sermon Processing".
+- [ ] From the buttons below the right column, click "Insert", then select "Normalize". The default settings should be fine, so click "OK" to add the step.
+    - The final settings should be `ApplyGain="1" Level="0.000000000000" RemoveDcOffset="1" StereoIndependent="0"`
+- [ ] Ensure the "- END -" step is highlighted, then click "Insert" again, this time choosing "Compressor".
+- [ ] Click "Edit Parameters" and ensure "Ratio" is 2:1. Click "OK" twice to add the step.
+    - The final settings should be `AttackTime="0.200000000000" NoiseFloor="-40.000000000000" Normalize="1" Ratio="2.000000000000" ReleaseTime="1.000000000000" Threshold="-12.000000000000" UsePeak="0"`
+- [ ] Ensure the "- END -" step is highlighted, then click "Insert" again, selecting the "Equalization" entry.
+- [ ] Click "Edit Parameters" and next to "Select Curve:", select the "Bass Boost" curve. Click "OK" twice to add the step.
+    - The final settings should be `CurveName="Bass Boost" FilterLength="4001" InterpolateLin="0" InterpolationMethod="B-spline"`
+- [ ] Ensure the "- END -" step is highlighted, then click "Insert" one more time, choosing "Equalization" again.
+- [ ] Click "Edit Parameters" and next to "Select Curve:", select the "Treble Boost" curve. Click "OK" twice to add the step.
+    - The final settings should be `CurveName="Treble Boost" FilterLength="4001" InterpolateLin="0" InterpolationMethod="B-spline"`
+- [ ] Click "OK" on the "Edit Chains" dialog to close it, and answer "Yes" to saving your changes.
