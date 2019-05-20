@@ -100,14 +100,15 @@ To create the chain:
 - [ ] On the Audacity menu, click "File" then "Chains >" then "Edit Chains...".
 - [ ] From the buttons below the left column, click "Add", then enter the name "Sermon Processing".
 - [ ] From the buttons below the right column, click "Insert", then select "Normalize". The default settings should be fine, so click "OK" to add the step.
-    - The final settings should be `ApplyGain="1" Level="0.000000000000" RemoveDcOffset="1" StereoIndependent="0"`
 - [ ] Ensure the "- END -" step is highlighted, then click "Insert" again, this time choosing "Compressor".
 - [ ] Click "Edit Parameters" and ensure "Ratio" is 2:1. Click "OK" twice to add the step.
-    - The final settings should be `AttackTime="0.200000000000" NoiseFloor="-40.000000000000" Normalize="1" Ratio="2.000000000000" ReleaseTime="1.000000000000" Threshold="-12.000000000000" UsePeak="0"`
 - [ ] Ensure the "- END -" step is highlighted, then click "Insert" again, selecting the "Equalization" entry.
 - [ ] Click "Edit Parameters" and next to "Select Curve:", select the "Bass Boost" curve. Click "OK" twice to add the step.
-    - The final settings should be `CurveName="Bass Boost" FilterLength="4001" InterpolateLin="0" InterpolationMethod="B-spline"`
 - [ ] Ensure the "- END -" step is highlighted, then click "Insert" one more time, choosing "Equalization" again.
 - [ ] Click "Edit Parameters" and next to "Select Curve:", select the "Treble Boost" curve. Click "OK" twice to add the step.
-    - The final settings should be `CurveName="Treble Boost" FilterLength="4001" InterpolateLin="0" InterpolationMethod="B-spline"`
+- [ ] Review the settings; they should look like the below. If any need to be changed, double-click the step, select "Edit Parameters", and tweak them.
+    - Normalize: `ApplyGain="1" Level="0.000000000000" RemoveDcOffset="1" StereoIndependent="0"`
+    - Compressor: `AttackTime="0.200000000000" NoiseFloor="-40.000000000000" Normalize="1" Ratio="2.000000000000" ReleaseTime="1.000000000000" Threshold="-12.000000000000" UsePeak="0"`
+    - Equalization: `CurveName="Bass Boost" FilterLength="4001" InterpolateLin="0" InterpolationMethod="B-spline"`
+    - Equalization: `CurveName="Treble Boost" FilterLength="4001" InterpolateLin="0" InterpolationMethod="B-spline"`
 - [ ] Click "OK" on the "Edit Chains" dialog to close it, and answer "Yes" to saving your changes.
