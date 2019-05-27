@@ -73,6 +73,7 @@ _(If you are starting with a `.wav` file instead of a CD, you can skip to [editi
 - [ ] Right-click in the blank square area under the "Discnumber" field, and select "Add Cover...".
 - [ ] Navigate to the `/utils` directory of the repository _**(TODO: add this)**_ and select the file `bvbc-logo-square.png`.
 - [ ] Click the save icon in the upper left-hand corner of the toolbar, and click "OK" to acknowledge that it did what you told it to do.
+- [ ] Close Mp3tag.
 
 ## Upload the Tagged MP3 File
 
