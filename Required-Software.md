@@ -59,3 +59,9 @@ The Azure CLI _(Command Line Interface)_ allows people to manage many different 
 **Application Site**: <https://docs.microsoft.com/en-us/cli/azure/>
 
 **Installation**: Follow the instructions found at <https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows>. This is also where updates can be downloaded.
+
+### Podcast File Upload Script
+
+There is a script in the `/utils` directory called `uploadSermon.ps1` that uses the Azure CLI to upload the `.mp3` file to its proper location. It must be edited to add an account name and access key. Choose a spot that will serve as the work directory for podcast episodes, and copy it there. You will be given the values to enter in those spots; be sure not to modify the file in the source repository.
+
+Once the file is in place, execute the command `.\Unblock-File -Path .\uploadSermon.ps1` to make it executable.

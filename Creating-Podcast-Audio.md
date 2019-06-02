@@ -71,15 +71,14 @@ _(If you are starting with a `.wav` file instead of a CD, you can skip to [editi
         - If you processed a previous sermon, you can get the text by opening that file the same way and copying it. When updating dates this way, pay special attention to the ordinal suffix, or you could end up with April 1th, June 9nd, or August 28st.
     - [ ] Album Artist: _make same as "Artist" above_
 - [ ] Right-click in the blank square area under the "Discnumber" field, and select "Add Cover...".
-- [ ] Navigate to the `/utils` directory of the repository _**(TODO: add this)**_ and select the file `bvbc-logo-square.png`.
+- [ ] Navigate to the `/utils` directory of the repository and select the file `bvbc-logo-square.png`.
 - [ ] Click the save icon in the upper left-hand corner of the toolbar, and click "OK" to acknowledge that it did what you told it to do.
 - [ ] Close Mp3tag.
 
 ## Upload the Tagged MP3 File
 
 - [ ] Open a PowerShell window.
-- [ ] If it is not there, copy the `uploadSermon.ps1` script from the `/utils` directory _**(TODO: add this)**_ to the directory where your completed `.mp3` file is.
-    - [ ] Execute the command `.\Unblock-File -Path .\uploadSermon.ps1`.
+- [ ] Navigate to your work directory. (This should be the directory where the `.mp3` file and the modified `uploadSermon.ps1` resides.)
 - [ ] Execute the command `.\uploadSermon.ps1 YYYYMMDD-bayvista-audio.mp3` to upload the file to Azure.
     - The main pitfall here is that Azure must have proper authorization credentials stored for this to work. This should be done as part of preparing your machine for this task, but if it was not done, or the credentials expired, those will need to be renewed before the file can be uploaded.
 
