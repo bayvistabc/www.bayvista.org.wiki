@@ -19,6 +19,11 @@ If you are not performing these steps on Sunday, see [below](#notes) for an impo
     - Click the "Details" tab of the properties window, and look for the "Length" field under the "Media" heading. Use this value to fill in the `duration:` field, keeping the quotes around the value.
     - Click "OK" on the properties window to close it.
 - [ ] Enter the reference passage for the sermon beside the `passage:` field (ex. `Genesis 1:1-4`). _(This is free-form text; see `2019/a-visit-from-paul.md` for an example where something other than an actual passage is entered.)_
+- [ ] Add external resources for the message (under the `resources:` heading). _(Note that these only affect the display of the page on the site, so they do not have to filled out to publish the podcast episode.)_
+    - [ ] If there is a YouTube playlist of songs to accompany the message, add the playlist ID in the `playlist:` entry. _(A blank entry is part of the default template.)_
+    - [ ] If there is a sermon video, put the YouTube video ID in a `sermon_video:` entry.
+    - [ ] If there is a full-service video, put the YouTube video ID in a `service_video:` entry.
+    - [ ] If there are none of the above, delete the `resources:` block.
 - [ ] Below the dashes, write a two to three sentence summary of the sermon. This appears on the website and in the RSS feed, so check it to ensure it is grammatically correct, free from spelling errors, etc. The text area has full Markdown support.
 - [ ] Save the file.
 
