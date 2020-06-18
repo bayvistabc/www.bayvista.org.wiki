@@ -41,7 +41,7 @@ If you are not performing these steps on Sunday, see [below](#notes) for an impo
 - [ ] Open GitHub Desktop.
 - [ ] Ensure only the file is checked. _(If you have other changes pending, see the second [note below](#notes).)_
 - [ ] Below the list of changed files, in the first box (the smaller one), enter the date of the message in military form (ex. 12 May 2019). This will make it easy to identify the commit where a particular service's sermon came into the repository.
-- [ ] Click the "Commit to master" button at the bottom of that column.
+- [ ] Click the "Commit to main" button at the bottom of that column.
 - [ ] In the toolbar, the third item over should now say "Push origin". Pressing this button will send the change to GitHub, where an automated process will make the change live on the site.
 
 # Conclusion
